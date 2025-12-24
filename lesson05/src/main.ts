@@ -12,9 +12,9 @@ type Guitarist = {
 type UserId = stringOrNumber 
 
 //Literal types
-let myName: 'Dave'
+let myName: 'Lisa'
 
-let userName: 'Dave' | 'John' | 'Any'
+let userName: 'Lisa' | 'John' | 'Any'
 userName = 'Any'
 
 // functions

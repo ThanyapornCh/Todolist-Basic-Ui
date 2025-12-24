@@ -91,7 +91,7 @@ const isNumber = (value: any): boolean => {
 
 //use of the never type
 
-const stringOrNumber = (value:number| string):string => {
+const stringOrNumber = (value: number| string):string => {
     if(typeof value === 'string') return 'string'
     if(typeof value === 'number') return 'number'
     return createError('This should never happen')
