@@ -1,42 +1,178 @@
-#root {
-  max-width: 1280px;
-  margin: 0 auto;
+@import url('https://fonts.googleapis.com/css2?family=Poppins&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  
+  font-family: 'Poppins', sans-serif;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.2); 
+  border-radius: 20px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
   padding: 2rem;
-  text-align: center;
+  width: 380px;
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.2);
+  color: white;
+  -webkit-border-radius: 20px;
+  -moz-border-radius: 20px;
+  -ms-border-radius: 20px;
+  -o-border-radius: 20px;
 }
 
-.logo {
-  height: 6em;
-  padding: 1.5em;
-  will-change: filter;
-  transition: filter 300ms;
-}
-.logo:hover {
-  filter: drop-shadow(0 0 2em #646cffaa);
-}
-.logo.react:hover {
-  filter: drop-shadow(0 0 2em #61dafbaa);
+h2 { 
+  text-align: center; 
+  margin-bottom: 20px;
+  font-weight: 500; 
 }
 
-@keyframes logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+.input-group {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  a:nth-of-type(2) .logo {
-    animation: logo-spin infinite 20s linear;
-  }
+/* ลบสไตล์กระจกออกจาก div ย่อยๆ เพื่อไม่ให้มันซ้อนกันจนมองไม่เห็น */
+.input-group div, .todo-list div {
+  background: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  border: none;
+  width: auto;
+  padding: 0;
 }
 
-.card {
-  padding: 2em;
+input {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 8px;
+  padding: 10px;
+  color: white;
+  outline: none;
 }
 
-.read-the-docs {
-  color: #888;
+input::placeholder { color: rgba(255, 255, 255, 0.7); }
+
+button {
+  background: #ffffff;
+  color: #764ba2;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+button:hover { 
+  background: #f0f0f0;
+  transform: translateY(-2px);
+}
+
+.todo-item {
+  background: rgba(255, 255, 255, 0.15); /* แผ่นย่อยในรายการ */
+  margin-bottom: 10px;
+  padding: 12px;
+  border-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: 0.2s;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.todo-item:hover { 
+  transform: translateX(5px);
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Styling for completed state */
+.todo-item.completed {
+  opacity: 0.6;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.todo-item.completed .todo-text {
+  text-decoration: line-through;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* ... keep your existing CSS ... */
+
+.item-actions {
+  display: flex;
+  gap: 5px;
+}
+
+.edit-mode {
+  display: flex;
+  width: 100%;
+  gap: 8px;
+  justify-content: space-between;
+}
+
+.edit-mode input {
+  padding: 5px 10px;
+  font-size: 14px;
+}
+
+.edit-btn {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  font-size: 12px;
+  padding: 5px 10px;
+}
+
+.edit-btn:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.save-btn {
+  background: #4caf50; /* Green color for saving */
+  color: white;
+  font-size: 12px;
+  padding: 5px 10px;
+}
+
+.delete-btn {
+  background: rgba(255, 87, 87, 0.2);
+  color: #ff8a8a;
+  padding: 5px 10px;
+}
+
+.text-section {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer; /* Makes it feel clickable */
+  flex: 1;
+}
+
+.checkbox {
+  font-size: 18px;
+  color: #fff;
+  transition: 0.3s;
+}
+
+.todo-item.completed .checkbox {
+  color: #4caf50; /* Green color when checked */
+}
+
+.todo-text {
+  font-size: 16px;
+  transition: all 0.3s ease;
 }
