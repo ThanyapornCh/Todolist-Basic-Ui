@@ -45,14 +45,24 @@ h2 {
   margin-bottom: 20px;
 }
 
-/* ลบสไตล์กระจกออกจาก div ย่อยๆ เพื่อไม่ให้มันซ้อนกันจนมองไม่เห็น */
-.input-group div, .todo-list div {
+
+.input-group div{
+   background: none;
+  box-shadow: none;
+  backdrop-filter: none;
+  border: none;
+  padding: 0;
+  width: auto;
+}
+
+.todo-list div {
   background: none;
   box-shadow: none;
   backdrop-filter: none;
   border: none;
-  width: auto;
+  width: "100%";
   padding: 0;
+ 
 }
 
 input {
@@ -98,6 +108,7 @@ button:hover {
 .todo-item:hover { 
   transform: translateX(5px);
   background: rgba(255, 255, 255, 0.2);
+  padding: 3px;
 }
 
 /* Styling for completed state */
